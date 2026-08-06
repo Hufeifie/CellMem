@@ -1,0 +1,30 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Envs / IDE
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+
+# Data & checkpoints (do not upload raw CDR)
+data/
+*.h5
+*.npy
+*.npz
+checkpoints/
+runs/
+wandb/
+*.pt
+*.pth
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db

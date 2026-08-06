@@ -1,0 +1,36 @@
+# CellMem default hyperparameters — aligned with Re1 Implementation Details
+# (Milan 20x20, one-step ahead, chronological 1154 / 129 / 168 under T=12)
+
+data:
+  seq_len: 12                 # input window length T
+  pred_len: 1
+  test_size: 168              # last 7 days (hourly windows)
+  val_ratio: 0.1              # last 10% of pre-test windows -> validation
+  height: 20
+  width: 20
+  batch_size: 32
+  tail_buffer: 25             # protocol-compatible window tail trim
+
+model:
+  adj_topk: 10
+  adj_rank: 8
+  self_loop_alpha: 0.2
+  d_query: 32
+  K_global: 16
+  K_node: 8
+  temperature: 1.0
+  memory_dropout: 0.1
+
+train:
+  epochs: 100                 # maximum epochs
+  lr: 0.001
+  weight_decay: 0.0
+  # ReduceLROnPlateau: halve LR after this many epochs without val improvement
+  lr_patience: 5
+  lr_factor: 0.5
+  # Early stopping on validation loss
+  early_stop_patience: 15
+  # Five shared seeds for mean±std reporting (Re1 Concern#6)
+  seeds: [22, 42, 123, 456, 789]
+  seed: 22                    # used when running a single seed
+  device: null                # null -> auto cuda/cpu
